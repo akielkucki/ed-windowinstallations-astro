@@ -1,0 +1,66 @@
+---
+import { site } from "../../data/site";
+import Photo from "../ui/Photo.astro";
+import { aboutPhotos } from "../../data/images";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const values = [
+  { title: "Measured, not guessed", body: "Every opening is laser-measured before a single unit is ordered." },
+  { title: "Sealed for good", body: "Backer rod, low-expansion foam, continuous weather seal — no drafts." },
+  { title: "Glass tuned to your home", body: "Low-E packages matched to each wall's sun and shade." },
+  { title: "One clean visit", body: "We protect your floors, haul the old units, and leave it spotless." },
+];
+---
+
+<section id="about" class="section relative overflow-hidden">
+  <div class="container-x grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+    <!-- Visual -->
+    <div class="reveal relative order-last lg:order-first">
+      <div class="relative h-[24rem] sm:h-[30rem]">
+        <div class="absolute left-0 top-0 w-[68%] h-[82%] rounded-[1.25rem] overflow-hidden shadow-[var(--shadow-glass)] -rotate-1">
+          <Photo name={aboutPhotos.main} alt="Newly installed home windows" class="w-full h-full object-cover" sizes="(min-width:1024px) 35vw, 60vw" widths={[400, 700, 1000]} />
+        </div>
+        <div class="absolute right-0 bottom-0 w-[46%] h-[58%] rounded-[1.25rem] overflow-hidden shadow-[var(--shadow-soft)] rotate-2 ring-1 ring-white/40">
+          <Photo name={aboutPhotos.inset} alt="Close-up of a finished window install" class="w-full h-full object-cover" sizes="(min-width:1024px) 24vw, 40vw" widths={[300, 500, 700]} />
+        </div>
+        <!-- Established badge -->
+        <div class="absolute -bottom-5 left-6 sm:left-10 rounded-2xl bg-ink text-paper px-6 py-4 shadow-[var(--shadow-glass)]">
+          <div class="display-3 leading-none text-accent">Est. {site.established}</div>
+          <div class="mt-1 text-xs uppercase tracking-[0.16em] text-paper/70">{site.location}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div>
+      <SectionHeading
+        eyebrow="Who we are"
+        title="A window company that<br/>sweats the millimetres."
+        intro="Since 2009 we've been replacing tired, drafty windows across greater San Diego with crisp, energy-efficient glass. We're a small, licensed crew that treats your home like our own — and treats the details like they matter, because they do."
+      />
+
+      <div class="reveal mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7">
+        {
+          values.map((v) => (
+            <div class="flex gap-3.5">
+              <span class="mt-1 grid place-items-center size-6 shrink-0 rounded-full bg-accent/12 text-accent-600">
+                <svg class="size-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 6 11l5.5-7"/></svg>
+              </span>
+              <div>
+                <h3 class="font-semibold text-ink text-lg">{v.title}</h3>
+                <p class="mt-1 text-ink-600/75 leading-relaxed">{v.body}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="reveal mt-10">
+        <a href="/#contact" class="btn btn-ink">
+          Get in touch
+          <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

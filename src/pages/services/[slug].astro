@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Photo from "../../components/ui/Photo.astro";
+import ServiceIcon from "../../components/ui/ServiceIcon.astro";
+import ServiceCard from "../../components/ui/ServiceCard.astro";
+import ContactCta from "../../components/sections/ContactCta.astro";
+import { Icon } from "astro-icon/components";
+import { services, type Service } from "../../data/services";
+import { servicePhoto, fallbackPhoto } from "../../data/images";
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+const idx = services.findIndex((s) => s.slug === service.slug);
+---
+
+<BaseLayout
+  title={`${service.title} · ${site.name}`}
+  description={service.summary}
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-paper">
+    <div class="absolute inset-0 bg-mullion opacity-60"></div>
+    <div
+      class="absolute -top-40 -right-32 size-[34rem] rounded-full blur-3xl opacity-45"
+      style="background: radial-gradient(circle, rgba(143,189,214,0.6), transparent 65%);"
+    ></div>
+
+    <div class="container-x relative pt-10 pb-16 lg:pt-14 lg:pb-24">
+      <!-- breadcrumb -->
+      <nav class="reveal flex items-center gap-2 text-sm text-ink-600/70" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-accent-600">Home</a><span>/</span>
+        <a href="/services" class="hover:text-accent-600">Services</a><span>/</span>
+        <span class="text-ink font-medium">{service.title}</span>
+      </nav>
+
+      <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-14 items-center mt-8">
+        <div>
+          <div class="reveal inline-flex items-center gap-3 rounded-full border border-line bg-white/60 pl-2 pr-4 py-2">
+            <span class="grid place-items-center size-9 rounded-full bg-accent text-white">
+              <ServiceIcon name={service.icon} class="size-5" />
+            </span>
+            <span class="eyebrow text-ink-600/80">Window service</span>
+          </div>
+          <h1 class="reveal display-1 mt-6 text-ink" style="--reveal-delay:80ms">{service.title}</h1>
+          <p class="reveal display-3 !font-normal italic mt-4 text-accent-600" style="--reveal-delay:140ms">
+            {service.tagline}
+          </p>
+          <p class="reveal lead mt-6 text-ink-600/85 max-w-xl" style="--reveal-delay:200ms">{service.intro}</p>
+          <div class="reveal mt-9 flex flex-wrap gap-4" style="--reveal-delay:260ms">
+            <a href="/#contact" class="btn btn-accent">
+              Get a free estimate
+              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+            </a>
+            <a href={site.phoneHref} class="btn btn-outline">
+              <Icon name="red-phone1" class="size-5" /> {site.phone}
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal relative h-[22rem] sm:h-[28rem]" style="--reveal-delay:140ms">
+          <div class="absolute inset-0 rounded-[1.5rem] overflow-hidden shadow-[var(--shadow-glass)] ring-1 ring-white/40">
+            <Photo
+              name={servicePhoto[service.slug] ?? fallbackPhoto}
+              alt={`${service.title} — ${service.tagline}`}
+              class="w-full h-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+              sizes="(min-width:1024px) 45vw, 90vw"
+              widths={[500, 800, 1100]}
+            />
+          </div>
+          <div class="absolute -bottom-5 -left-3 sm:left-6 rounded-2xl bg-ink text-paper px-6 py-4 shadow-[var(--shadow-glass)]">
+            <div class="display-3 leading-none text-accent">{service.stat.value}</div>
+            <div class="mt-1 text-xs uppercase tracking-[0.14em] text-paper/70 max-w-[12rem]">{service.stat.label}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail -->
+  <section class="section">
+    <div class="container-x grid lg:grid-cols-[1.4fr_0.6fr] gap-12 lg:gap-16 items-start">
+      <div class="reveal max-w-2xl">
+        {service.body.map((p) => (
+          <p class="lead text-ink-700/85 mb-6 last:mb-0">{p}</p>
+        ))}
+
+        <h2 class="display-3 text-ink mt-12">What's included</h2>
+        <ul class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-4">
+          {service.features.map((f) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-1 grid place-items-center size-6 shrink-0 rounded-full bg-accent/12 text-accent-600">
+                <svg class="size-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 6 11l5.5-7"/></svg>
+              </span>
+              <span class="text-ink-700/85">{f}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="reveal lg:sticky lg:top-32 rounded-2xl border border-line bg-paper-2/70 p-6">
+        <h3 class="footer-heading text-accent-600 !text-xs">All services</h3>
+        <nav class="mt-4 flex flex-col">
+          {services.map((s, i) => (
+            <a
+              href={`/services/${s.slug}`}
+              aria-current={i === idx ? "page" : undefined}
+              class:list={[
+                "flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors",
+                i === idx ? "bg-ink text-paper" : "text-ink-700/80 hover:bg-white",
+              ]}
+            >
+              {s.title}
+              {i === idx && <span class="size-1.5 rounded-full bg-accent"></span>}
+            </a>
+          ))}
+        </nav>
+        <a href="/#contact" class="btn btn-accent w-full mt-6">Request a quote</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="section bg-paper-2 relative overflow-hidden">
+    <div class="absolute inset-0 bg-mullion opacity-50"></div>
+    <div class="container-x relative">
+      <h2 class="reveal display-2 text-ink">Explore more services</h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {others.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>
+
+<style>
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+</style>

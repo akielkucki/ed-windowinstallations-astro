@@ -1,0 +1,101 @@
+---
+import { Icon } from "astro-icon/components";
+import { site, nav } from "../../data/site";
+import { services } from "../../data/services";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink-800 text-paper/80 border-t border-white/10">
+  <div class="container-x py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <!-- Brand -->
+    <div class="max-w-xs">
+      <img src="/logo.png" alt={site.name} width="500" height="500"
+        class="h-16 w-auto rounded-lg bg-paper p-1.5" />
+      <p class="mt-5 leading-relaxed text-paper/65">
+        Energy-efficient window & door installation across greater San Diego
+        since {site.established}. Measured right, sealed right, warrantied for life.
+      </p>
+      <div class="mt-6 flex items-center gap-3">
+        <a href={site.social.facebook} aria-label="Facebook" target="_blank" rel="noopener" class="footer-social">
+          <Icon name="facebook" />
+        </a>
+        <a href={site.social.instagram} aria-label="Instagram" target="_blank" rel="noopener" class="footer-social">
+          <Icon name="instagram" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div>
+      <h3 class="footer-heading">Services</h3>
+      <ul class="mt-4 space-y-2.5">
+        {services.map((s) => (
+          <li><a href={`/services/${s.slug}`} class="footer-link">{s.title}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Explore -->
+    <div>
+      <h3 class="footer-heading">Explore</h3>
+      <ul class="mt-4 space-y-2.5">
+        {nav.map((item) => (
+          <li><a href={item.href} class="footer-link">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h3 class="footer-heading">Contact</h3>
+      <ul class="mt-4 space-y-2.5">
+        <li><a href={site.phoneHref} class="footer-link">{site.phone}</a></li>
+        <li><a href={site.emailHref} class="footer-link">{site.email}</a></li>
+        <li class="text-paper/65">{site.location}</li>
+        <li class="text-paper/65">{site.hours}</li>
+      </ul>
+      <a href="/#contact" class="btn btn-accent mt-6 !py-2.5 !px-5 text-sm">Free quote</a>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-x py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-paper/55">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p>CA Lic. #1098432 · Designed in San Diego</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent-300);
+  }
+  .footer-link {
+    color: rgba(246, 243, 236, 0.7);
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+  .footer-link:hover {
+    color: #fff;
+    padding-left: 4px;
+  }
+  .footer-social {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .footer-social:hover {
+    background: var(--color-accent);
+    transform: translateY(-2px);
+  }
+  .footer-social :global(svg path) { fill: #fff; }
+</style>

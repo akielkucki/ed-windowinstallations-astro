@@ -1,0 +1,26 @@
+---
+import Photo from "../ui/Photo.astro";
+import { showcasePhotos } from "../../data/images";
+---
+
+<section aria-label="Window styles we install" class="bg-ink">
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+    {
+      showcasePhotos.map((p) => (
+        <div class="group relative h-44 sm:h-52 lg:h-60 overflow-hidden">
+          <Photo
+            name={p.img}
+            alt={`${p.label} window installation`}
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            sizes="(min-width:1024px) 17vw, (min-width:640px) 33vw, 50vw"
+            widths={[300, 500, 760]}
+          />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"></div>
+          <span class="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-ink">
+            {p.label}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</section>

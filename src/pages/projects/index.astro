@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ui/ProjectCard.astro";
+import ContactCta from "../../components/sections/ContactCta.astro";
+import { projects } from "../../data/projects";
+import { site } from "../../data/site";
+
+const stats = [
+  { value: "2,400+", label: "Windows installed" },
+  { value: "15+", label: "Years in business" },
+  { value: "9", label: "San Diego neighborhoods" },
+  { value: "5.0", label: "Average review" },
+];
+---
+
+<BaseLayout
+  title={`Projects · ${site.name}`}
+  description="A gallery of recent window, door, and glazing installations across greater San Diego."
+>
+  <!-- Page hero -->
+  <section class="relative overflow-hidden bg-paper">
+    <div class="absolute inset-0 bg-mullion opacity-60"></div>
+    <div
+      class="absolute -top-32 -right-24 size-[34rem] rounded-full blur-3xl opacity-45"
+      style="background: radial-gradient(circle, rgba(143,189,214,0.6), transparent 65%);"
+    ></div>
+    <div class="container-x relative pt-14 pb-12 lg:pt-20 lg:pb-16">
+      <p class="reveal eyebrow text-accent-600 flex items-center gap-3"><span class="h-px w-8 bg-accent"></span>Our work</p>
+      <h1 class="reveal display-1 mt-6 text-ink max-w-3xl" style="--reveal-delay:80ms">
+        Views worth framing, all over San Diego.
+      </h1>
+      <p class="reveal lead mt-6 text-ink-600/85 max-w-2xl" style="--reveal-delay:150ms">
+        From single foggy panes to full storefronts — a look at recent
+        installations. Hover any project to read the story.
+      </p>
+
+      <div class="reveal mt-12 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-line bg-line" style="--reveal-delay:200ms">
+        {stats.map((s) => (
+          <div class="bg-paper px-6 py-7 text-center">
+            <div class="display-2 text-ink leading-none">{s.value}</div>
+            <div class="mt-2 text-xs uppercase tracking-[0.14em] text-ink-600/65">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Full gallery -->
+  <section class="pb-24">
+    <div class="container-x">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-[14rem] gap-4 [grid-auto-flow:row_dense]">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

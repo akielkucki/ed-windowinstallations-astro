@@ -1,0 +1,255 @@
+
+---
+import { Icon } from "astro-icon/components";
+import { site, nav } from "../../data/site";
+import { services } from "../../data/services";
+---
+
+<header id="site-header" class="fixed top-0 left-0 w-full z-50 bg-white backdrop-blur-md border-b border-line/70 transition-all duration-400">
+  <div class="flex items-stretch">
+    <a href="/" id="brand-link" class="flex items-center w-40 lg:w-64 px-5 sm:px-7 lg:border-r border-line/70 shrink-0 h-[152px] overflow-hidden transition-all duration-400">
+      <img src="/logo.png" alt={site.name} width="500" height="500" id="brand-logo" class="w-full h-full object-contain block" />
+    </a>
+
+    <div class="flex flex-col flex-1 min-w-0">
+      <div id="top-bar" class="hidden lg:flex items-center justify-between gap-4 border-b border-line/70 px-7 text-sm text-ink-600/80 transition-all duration-400 h-14 opacity-100 overflow-hidden">
+        <div class="flex items-center gap-2">
+          <a href={site.social.facebook} aria-label="Facebook" target="_blank" rel="noopener" class="social-link"><Icon name="facebook" /></a>
+          <a href={site.social.instagram} aria-label="Instagram" target="_blank" rel="noopener" class="social-link"><Icon name="instagram" /></a>
+        </div>
+        <div class="flex items-center gap-6">
+          <span class="inline-flex items-center gap-2"><Icon name="red-pin1" class="size-4" />{site.location}</span>
+          <span class="inline-flex items-center gap-2"><Icon name="red-clock1" class="size-4" />{site.hours}</span>
+        </div>
+      </div>
+
+      <div id="nav-bar" class="flex items-center justify-between gap-4 px-5 sm:px-7 transition-all duration-400 h-24">
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+          {nav.map((item) =>
+              item.dropdown ? (
+                  <div class="relative group" data-dropdown>
+                    <button type="button" aria-expanded="false" class="nav-link inline-flex items-center gap-1.5">
+                      {item.label}
+                      <svg class="size-3.5 transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    </button>
+                    <div class="invisible opacity-0 translate-y-2 absolute left-0 top-full pt-3 w-[30rem] transition-all duration-300 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0">
+                      <div class="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-paper p-3 shadow-[var(--shadow-glass)]">
+                        {services.map((s) => (
+                            <a href={`/services/${s.slug}`} class="group/d flex flex-col gap-0.5 rounded-xl px-3.5 py-3 transition-colors hover:bg-paper-2">
+                              <span class="font-semibold text-ink group-hover/d:text-accent-600 transition-colors">{s.title}</span>
+                              <span class="text-xs leading-snug text-ink-600/70">{s.tagline}</span>
+                            </a>
+                        ))}
+                        <a href="/services" class="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-ink px-4 py-3 text-paper transition-colors hover:bg-ink-700">
+                          <span class="font-semibold">All services & pricing</span>
+                          <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+              ) : (
+                  <a href={item.href} class="nav-link">{item.label}</a>
+              )
+          )}
+        </nav>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 sm:gap-3.5 ml-auto lg:ml-0 border-l border-line/70 px-5 sm:px-7">
+      <a href={site.phoneHref} class="hidden sm:flex items-center gap-3 group">
+        <span class="grid place-items-center size-10 rounded-full bg-accent/10 text-accent-600 group-hover:bg-accent group-hover:text-white transition-colors">
+          <Icon name="red-phone1" class="size-5" />
+        </span>
+        <span class="leading-tight">
+          <span class="block text-[0.7rem] uppercase tracking-[0.16em] text-ink-600/60">Call us</span>
+          <span class="block font-semibold text-ink">{site.phone}</span>
+        </span>
+      </a>
+
+      <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="lg:hidden grid place-items-center size-10 rounded-lg border border-line text-ink">
+        <span class="hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="lg:hidden grid border-t border-line/70 bg-paper">
+    <div class="min-h-0 overflow-hidden">
+      <nav class="container-x py-5 flex flex-col" aria-label="Mobile">
+        {nav.map((item, i) =>
+            item.dropdown ? (
+                <details class="mobile-item group border-b border-line/60 py-1" style={`--i:${i}`}>
+                  <summary class="flex items-center justify-between py-3 text-lg font-medium cursor-pointer list-none">
+                    {item.label}
+                    <svg class="size-4 transition-transform group-open:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                  </summary>
+                  <div class="flex flex-col pb-2 pl-3">
+                    {services.map((s) => <a href={`/services/${s.slug}`} class="py-2 text-ink-600/85">{s.title}</a>)}
+                    <a href="/services" class="py-2 font-semibold text-accent-600">All services →</a>
+                  </div>
+                </details>
+            ) : (
+                <a href={item.href} class="mobile-item border-b border-line/60 py-3.5 text-lg font-medium" style={`--i:${i}`}>{item.label}</a>
+            )
+        )}
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav-link {
+    position: relative;
+    padding: 0.45rem 0.85rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    font-size: 20px;
+  }
+  @media (min-width: 80rem) { .nav-link { font-size: 27px; } }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.2rem;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nav-link:hover { color: var(--color-accent-600); }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  .social-link {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .social-link:hover {
+    background: var(--color-accent);
+    transform: translateY(-1px);
+  }
+  .social-link:hover :global(svg path) { fill: #fff; }
+
+  /* Compact Mode Overrides — every column eases 152px → 80px together.
+     All share `duration-400` + the same easing so the row height
+     interpolates in lockstep (no wobble). The logo scales because its
+     wrapper height animates and the image is object-contain inside it. */
+  :global(.is-compact) { box-shadow: var(--shadow-soft); }
+  :global(.is-compact) #top-bar { height: 0; opacity: 0; border-color: transparent; }
+  :global(.is-compact) #nav-bar { height: 5rem; }
+  :global(.is-compact) #brand-link { height: 5rem; }
+
+  :global(html) { overflow-anchor: none; }
+
+  /* ---- Mobile menu: smooth height + fade (symmetric open/close) ---- *
+   * The grid 0fr→1fr trick animates to the content's natural height    *
+   * with no magic numbers. `visibility` is delayed on close so the     *
+   * panel stays rendered while it collapses, then drops out of the     *
+   * tab order once hidden.                                             */
+  #mobile-menu {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.3s ease,
+      visibility 0s linear 0.45s;
+  }
+  #mobile-menu.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.3s ease,
+      visibility 0s;
+  }
+
+  /* Items cascade in once the panel is opening, snap out together on close. */
+  .mobile-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #mobile-menu.is-open .mobile-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 55ms + 120ms);
+  }
+
+  /* Hamburger → X morph, driven purely by aria-expanded state. */
+  .hamburger {
+    position: relative;
+    width: 20px;
+    height: 14px;
+  }
+  .hamburger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.2s ease;
+  }
+  .hamburger span:nth-child(1) { top: 0; }
+  .hamburger span:nth-child(2) { top: 6px; }
+  .hamburger span:nth-child(3) { top: 12px; }
+  #menu-toggle[aria-expanded="true"] .hamburger span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+  #menu-toggle[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+  #menu-toggle[aria-expanded="true"] .hamburger span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    #mobile-menu,
+    #mobile-menu .mobile-item,
+    .hamburger span {
+      transition-duration: 0.01ms;
+    }
+    #mobile-menu.is-open .mobile-item { transition-delay: 0ms; }
+  }
+</style>
+
+<script>
+  const toggleBtn = document.getElementById("menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  let menuOpen = false;
+
+  function setMenu(open: boolean) {
+    menuOpen = open;
+    mobileMenu?.classList.toggle("is-open", open);
+    toggleBtn?.setAttribute("aria-expanded", String(open));
+    toggleBtn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    // Lock background scroll while the overlay is open.
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  toggleBtn?.addEventListener("click", () => setMenu(!menuOpen));
+
+  // Dismiss on link tap, Escape, or when the viewport grows to desktop.
+  mobileMenu?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => setMenu(false)),
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuOpen) setMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024 && menuOpen) setMenu(false);
+  });
+</script>

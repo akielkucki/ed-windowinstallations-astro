@@ -1,0 +1,127 @@
+---
+import { Icon } from "astro-icon/components";
+import { site } from "../../data/site";
+import { services } from "../../data/services";
+import Photo from "../ui/Photo.astro";
+import { contactPhoto } from "../../data/images";
+---
+
+<section id="contact" class="relative overflow-hidden bg-ink text-paper">
+  <div class="absolute inset-0 bg-mullion-light opacity-60"></div>
+  <div
+    class="absolute -top-32 right-1/4 size-[40rem] rounded-full blur-3xl opacity-25"
+    style="background: radial-gradient(circle, rgba(255,94,21,0.5), transparent 65%);"
+  ></div>
+  <!-- decorative arched pane bleeding off the right edge -->
+  <div class="hidden xl:block absolute right-0 top-0 bottom-0 w-[22rem] opacity-90">
+    <div class="absolute right-[-6rem] top-1/2 -translate-y-1/2 w-[20rem] h-[26rem] rounded-t-full overflow-hidden rotate-3 shadow-[var(--shadow-glass)] ring-1 ring-white/15">
+      <Photo name={contactPhoto} alt="" class="w-full h-full object-cover" sizes="20rem" widths={[320, 640]} />
+    </div>
+  </div>
+
+  <div class="container-x relative section grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+    <!-- Pitch + contact details -->
+    <div class="reveal">
+      <p class="eyebrow text-accent-300 flex items-center gap-3">
+        <span class="h-px w-8 bg-accent-300"></span>Free estimates
+      </p>
+      <h2 class="display-1 mt-5 text-paper">Let's frame<br/>your view.</h2>
+      <p class="lead mt-6 text-paper/70 max-w-md">
+        Tell us about your project and we'll come measure, talk options, and
+        leave you with a clear written quote — no obligation, no pressure.
+      </p>
+
+      <div class="mt-10 space-y-5">
+        <a href={site.phoneHref} class="flex items-center gap-4 group w-fit">
+          <span class="grid place-items-center size-12 rounded-full bg-white/10 group-hover:bg-accent transition-colors">
+            <Icon name="red-phone1" class="size-5" />
+          </span>
+          <span>
+            <span class="block text-xs uppercase tracking-[0.16em] text-paper/50">Call</span>
+            <span class="block text-xl font-semibold">{site.phone}</span>
+          </span>
+        </a>
+        <a href={site.emailHref} class="flex items-center gap-4 group w-fit">
+          <span class="grid place-items-center size-12 rounded-full bg-white/10 group-hover:bg-accent transition-colors">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          <span>
+            <span class="block text-xs uppercase tracking-[0.16em] text-paper/50">Email</span>
+            <span class="block text-xl font-semibold">{site.email}</span>
+          </span>
+        </a>
+        <div class="flex items-center gap-6 pt-2 text-paper/70">
+          <span class="inline-flex items-center gap-2"><Icon name="red-pin1" class="size-4" />{site.location}</span>
+          <span class="inline-flex items-center gap-2"><Icon name="red-clock1" class="size-4" />{site.hours}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote form -->
+    <div class="reveal rounded-3xl border border-white/15 bg-white/8 backdrop-blur-md p-7 sm:p-9 shadow-[var(--shadow-glass)]">
+      <h3 class="display-3 text-paper">Request your free quote</h3>
+      <form
+        name="quote"
+        method="POST"
+        data-netlify="true"
+        class="mt-7 grid sm:grid-cols-2 gap-5"
+      >
+        <input type="hidden" name="form-name" value="quote" />
+        <label class="flex flex-col gap-2 text-sm">
+          <span class="text-paper/70">Name</span>
+          <input name="name" type="text" required autocomplete="name"
+            class="form-field" placeholder="Jane Doe" />
+        </label>
+        <label class="flex flex-col gap-2 text-sm">
+          <span class="text-paper/70">Phone</span>
+          <input name="phone" type="tel" autocomplete="tel"
+            class="form-field" placeholder="(555) 555-5555" />
+        </label>
+        <label class="flex flex-col gap-2 text-sm sm:col-span-2">
+          <span class="text-paper/70">Email</span>
+          <input name="email" type="email" required autocomplete="email"
+            class="form-field" placeholder="jane@email.com" />
+        </label>
+        <label class="flex flex-col gap-2 text-sm sm:col-span-2">
+          <span class="text-paper/70">Service</span>
+          <select name="service" class="form-field">
+            <option value="">I'm interested in…</option>
+            {services.map((s) => <option value={s.slug}>{s.title}</option>)}
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-2 text-sm sm:col-span-2">
+          <span class="text-paper/70">Project details</span>
+          <textarea name="message" rows="3" class="form-field resize-none"
+            placeholder="Roughly how many windows, and what's prompting the project?"></textarea>
+        </label>
+        <button type="submit" class="btn btn-accent sm:col-span-2 w-full">
+          Request my free quote
+        </button>
+        <p class="sm:col-span-2 text-center text-xs text-paper/45">
+          We'll only use your details to prepare your estimate.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .form-field {
+    width: 100%;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.75rem 0.9rem;
+    color: var(--color-paper);
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .form-field::placeholder { color: rgba(246, 243, 236, 0.4); }
+  .form-field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .form-field option { color: #0b1a2b; }
+</style>

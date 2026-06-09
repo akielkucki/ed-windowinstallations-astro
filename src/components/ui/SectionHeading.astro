@@ -1,0 +1,50 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  align?: "left" | "center";
+  tone?: "ink" | "light";
+  class?: string;
+}
+const {
+  eyebrow,
+  title,
+  intro,
+  align = "left",
+  tone = "ink",
+  class: className = "",
+} = Astro.props;
+
+const isCenter = align === "center";
+const isLight = tone === "light";
+---
+<div
+  class:list={[
+    "reveal max-w-2xl",
+    isCenter && "mx-auto text-center",
+    className,
+  ]}
+>
+  {eyebrow && (
+    <div class:list={["flex items-center gap-3", isCenter && "justify-center"]}>
+      <span class:list={["h-px w-8", isLight ? "bg-accent-300" : "bg-accent"]}></span>
+      <span class:list={["eyebrow", isLight ? "text-accent-300" : "text-accent-600"]}>
+        {eyebrow}
+      </span>
+    </div>
+  )}
+  <h2 class:list={["display-2 mt-4", isLight ? "text-paper" : "text-ink"]}>
+    <Fragment set:html={title} />
+  </h2>
+  {intro && (
+    <p
+      class:list={[
+        "lead mt-5",
+        isLight ? "text-paper/70" : "text-ink-600/80",
+      ]}
+    >
+      {intro}
+    </p>
+  )}
+</div>

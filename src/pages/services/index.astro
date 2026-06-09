@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ServiceCard from "../../components/ui/ServiceCard.astro";
+import ContactCta from "../../components/sections/ContactCta.astro";
+import { services } from "../../data/services";
+import { site } from "../../data/site";
+
+const steps = [
+  { n: "01", title: "Free consultation", body: "We visit, listen, and laser-measure every opening — at no cost." },
+  { n: "02", title: "Tailored quote", body: "A clear, itemized written estimate with glass and frame options." },
+  { n: "03", title: "Precision install", body: "Floors protected, old units hauled, new glass set square and sealed." },
+  { n: "04", title: "Walk-through", body: "We test every operation together and back it with a lifetime warranty." },
+];
+---
+
+<BaseLayout
+  title={`Services · ${site.name}`}
+  description="Window replacement, new construction, energy-efficient, custom, patio doors, and commercial glazing across San Diego."
+>
+  <!-- Page hero -->
+  <section class="relative overflow-hidden bg-ink text-paper">
+    <div class="absolute inset-0 bg-mullion-light opacity-60"></div>
+    <div
+      class="absolute -bottom-40 left-1/3 size-[36rem] rounded-full blur-3xl opacity-30"
+      style="background: radial-gradient(circle, rgba(143,189,214,0.7), transparent 65%);"
+    ></div>
+    <div class="container-x relative pt-16 pb-20 lg:pt-24 lg:pb-28 text-center">
+      <p class="reveal eyebrow text-accent-300 flex items-center justify-center gap-3">
+        <span class="h-px w-8 bg-accent-300"></span>What we do
+        <span class="h-px w-8 bg-accent-300"></span>
+      </p>
+      <h1 class="reveal display-1 mt-6 text-paper" style="--reveal-delay:80ms">
+        Every kind of glass,<br/>installed properly.
+      </h1>
+      <p class="reveal lead mt-6 text-paper/70 max-w-2xl mx-auto" style="--reveal-delay:150ms">
+        Six core services, one standard of work: measured to the millimetre,
+        sealed against the weather, and backed for life.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services grid -->
+  <section class="section">
+    <div class="container-x grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((s) => <ServiceCard service={s} />)}
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section bg-paper-2 relative overflow-hidden">
+    <div class="absolute inset-0 bg-mullion opacity-50"></div>
+    <div class="container-x relative">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow text-accent-600 flex items-center gap-3"><span class="h-px w-8 bg-accent"></span>How it works</p>
+        <h2 class="display-2 mt-4 text-ink">Four simple steps,<br/>zero surprises.</h2>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {steps.map((s, i) => (
+          <div class="reveal relative rounded-2xl border border-line bg-white/70 p-7" style={`--reveal-delay:${i * 90}ms`}>
+            <div class="font-display text-5xl text-accent/25 leading-none">{s.n}</div>
+            <h3 class="display-3 !text-xl text-ink mt-3">{s.title}</h3>
+            <p class="mt-2 text-ink-600/75 leading-relaxed">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

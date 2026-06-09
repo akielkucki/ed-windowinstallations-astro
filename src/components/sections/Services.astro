@@ -1,0 +1,29 @@
+---
+import { services } from "../../data/services";
+import SectionHeading from "../ui/SectionHeading.astro";
+import ServiceCard from "../ui/ServiceCard.astro";
+---
+
+<section id="services" class="section relative bg-paper-2 overflow-hidden">
+  <div class="absolute inset-0 bg-mullion opacity-50"></div>
+
+  <div class="container-x relative">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <SectionHeading
+        eyebrow="What we do"
+        title="Windows & doors,<br/>done properly."
+        intro="From a single foggy pane to a full storefront, every job gets the same measured, sealed, warrantied treatment."
+      />
+      <a href="/services" class="reveal link-arrow shrink-0 md:mb-2">
+        View all services
+        <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+      </a>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((s, i) => (
+        <ServiceCard service={s} class={`[--reveal-delay:${(i % 3) * 90}ms]`} />
+      ))}
+    </div>
+  </div>
+</section>

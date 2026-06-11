@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`Page not found · ${site.name}`} description="The page you're looking for doesn't exist.">
+  <section class="relative overflow-hidden">
+    <div
+      class="absolute -top-40 right-[12%] size-[34rem] rounded-full blur-3xl opacity-40"
+      style="background: radial-gradient(circle, rgba(143,189,214,0.65), transparent 65%);"
+    ></div>
+    <div class="container-x relative pt-52 pb-28 text-center">
+      <p class="eyebrow text-accent-600">404</p>
+      <h1 class="display-1 mt-5 text-ink">This view doesn't exist.</h1>
+      <p class="lead mt-6 max-w-xl mx-auto text-ink-600/80">
+        The page you're looking for may have moved or never existed.
+        Let's get you back to a better view.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="btn btn-accent">Back to home</a>
+        <a href="/#contact" class="btn btn-outline">Get a free estimate</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

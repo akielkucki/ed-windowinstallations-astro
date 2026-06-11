@@ -6,6 +6,8 @@
  * ------------------------------------------------------------------ */
 @theme {
   /* Ink — deep navy from the brand mark */
+  --duration: 45s;
+  --gap: 100%;
   --color-ink: #0b1a2b;
   --color-ink-800: #0f2236;
   --color-ink-700: #163048;
@@ -36,6 +38,19 @@
 
   --shadow-glass: 0 24px 60px -28px rgba(11, 26, 43, 0.45);
   --shadow-soft: 0 12px 40px -22px rgba(11, 26, 43, 0.35);
+
+  /* Marquee (Magic UI) — consumed by <Marquee>'s animate-marquee classes */
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
 }
 
 @layer base {

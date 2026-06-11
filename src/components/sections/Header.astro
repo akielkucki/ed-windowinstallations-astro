@@ -5,7 +5,9 @@ import { site, nav } from "../../data/site";
 import { services } from "../../data/services";
 ---
 
-<header id="site-header" class="fixed top-0 left-0 w-full z-50 bg-white backdrop-blur-md border-b border-line/70 transition-all duration-400">
+<!-- NOTE: no backdrop-filter/transform here — either would become the
+     containing block for the fixed-position #mobile-menu inside. -->
+<header id="site-header" class="fixed top-0 left-0 w-full z-50 bg-white border-b border-line/70 transition-all duration-400">
   <div class="flex items-stretch">
     <a href="/" id="brand-link" class="flex items-center w-40 lg:w-64 px-5 sm:px-7 lg:border-r border-line/70 shrink-0 h-[152px] overflow-hidden transition-all duration-400">
       <img src="/logo.png" alt={site.name} width="500" height="500" id="brand-logo" class="w-full h-full object-contain block" />
@@ -76,26 +78,42 @@ import { services } from "../../data/services";
     </div>
   </div>
 
-  <div id="mobile-menu" class="lg:hidden grid border-t border-line/70 bg-paper">
-    <div class="min-h-0 overflow-hidden">
-      <nav class="container-x py-5 flex flex-col" aria-label="Mobile">
+  <div id="mobile-menu" class="lg:hidden border-t border-line/70 bg-paper">
+    <div class="relative flex h-full flex-col overflow-y-auto">
+      <div class="pointer-events-none absolute inset-0 bg-mullion opacity-60"></div>
+
+      <nav class="container-x relative my-auto flex flex-col py-8" aria-label="Mobile">
         {nav.map((item, i) =>
             item.dropdown ? (
-                <details class="mobile-item group border-b border-line/60 py-1" style={`--i:${i}`}>
-                  <summary class="flex items-center justify-between py-3 text-lg font-medium cursor-pointer list-none">
+                <details class="mobile-item group border-b border-line/60 py-2" style={`--i:${i}`}>
+                  <summary class="flex items-center justify-between py-3.5 font-display text-3xl cursor-pointer list-none">
                     {item.label}
-                    <svg class="size-4 transition-transform group-open:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    <svg class="size-5 transition-transform group-open:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
                   </summary>
-                  <div class="flex flex-col pb-2 pl-3">
-                    {services.map((s) => <a href={`/services/${s.slug}`} class="py-2 text-ink-600/85">{s.title}</a>)}
-                    <a href="/services" class="py-2 font-semibold text-accent-600">All services →</a>
+                  <div class="flex flex-col pb-3 pl-1">
+                    {services.map((s) => <a href={`/services/${s.slug}`} class="py-2 text-lg text-ink-600/85">{s.title}</a>)}
+                    <a href="/services" class="py-2 text-lg font-semibold text-accent-600">All services →</a>
                   </div>
                 </details>
             ) : (
-                <a href={item.href} class="mobile-item border-b border-line/60 py-3.5 text-lg font-medium" style={`--i:${i}`}>{item.label}</a>
+                <a href={item.href} class="mobile-item border-b border-line/60 py-5 font-display text-3xl" style={`--i:${i}`}>{item.label}</a>
             )
         )}
       </nav>
+
+      <div class="mobile-item container-x relative pb-9" style={`--i:${nav.length}`}>
+        <a href={site.phoneHref} class="btn btn-accent w-full">
+          <Icon name="red-phone1" class="size-4" />
+          Call {site.phone}
+        </a>
+        <div class="mt-6 flex items-center justify-between gap-4 text-sm text-ink-600/80">
+          <span class="inline-flex items-center gap-2"><Icon name="red-clock1" class="size-4" />{site.hours}</span>
+          <div class="flex items-center gap-2">
+            <a href={site.social.facebook} aria-label="Facebook" target="_blank" rel="noopener" class="social-link"><Icon name="facebook" /></a>
+            <a href={site.social.instagram} aria-label="Instagram" target="_blank" rel="noopener" class="social-link"><Icon name="instagram" /></a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -153,27 +171,36 @@ import { services } from "../../data/services";
 
   :global(html) { overflow-anchor: none; }
 
-  /* ---- Mobile menu: smooth height + fade (symmetric open/close) ---- *
-   * The grid 0fr→1fr trick animates to the content's natural height    *
-   * with no magic numbers. `visibility` is delayed on close so the     *
-   * panel stays rendered while it collapses, then drops out of the     *
-   * tab order once hidden.                                             */
+  /* ---- Mobile menu: full-screen overlay below the header bar ---- *
+   * Fixed from the header's bottom edge to the viewport bottom, so   *
+   * the brand + close button stay visible and clickable. `top`       *
+   * follows the compact-header height. `visibility` is delayed on    *
+   * close so the panel stays rendered while it fades, then drops     *
+   * out of the tab order once hidden.                                */
   #mobile-menu {
-    grid-template-rows: 0fr;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 152px;
     opacity: 0;
     visibility: hidden;
+    transform: translateY(14px);
     transition:
-      grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
       opacity 0.3s ease,
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      top 0.4s ease,
       visibility 0s linear 0.45s;
   }
+  :global(.is-compact) #mobile-menu { top: 5rem; }
   #mobile-menu.is-open {
-    grid-template-rows: 1fr;
     opacity: 1;
     visibility: visible;
+    transform: none;
     transition:
-      grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
       opacity 0.3s ease,
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      top 0.4s ease,
       visibility 0s;
   }
 
@@ -252,4 +279,30 @@ import { services } from "../../data/services";
   window.addEventListener("resize", () => {
     if (window.innerWidth >= 1024 && menuOpen) setMenu(false);
   });
+
+  // Compact header: collapse the top bar + shrink logo once the page scrolls.
+  const COMPACT_AT = 40;
+  let ticking = false;
+
+  function updateCompact() {
+    const header = document.getElementById("site-header");
+    header?.classList.toggle("is-compact", window.scrollY > COMPACT_AT);
+    ticking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateCompact);
+      }
+    },
+    { passive: true },
+  );
+
+  // Set the correct state on first paint and after view-transition swaps
+  // (the header element is replaced on navigation, so re-evaluate).
+  updateCompact();
+  document.addEventListener("astro:after-swap", updateCompact);
 </script>

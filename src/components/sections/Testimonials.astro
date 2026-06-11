@@ -7,7 +7,7 @@ import SectionHeading from "../ui/SectionHeading.astro";
   <div class="container-x relative">
     <SectionHeading
       align="center"
-      eyebrow="Reviews"
+      eyebrow=""
       title="Neighbors who'd<br/>recommend us."
       intro="We earn most of our work by referral. Here's why."
     />
@@ -16,7 +16,7 @@ import SectionHeading from "../ui/SectionHeading.astro";
       {
         testimonials.map((t, i) => (
           <figure
-            class="reveal relative flex flex-col rounded-2xl border border-line bg-white/70 p-7 sm:p-8 shadow-[var(--shadow-soft)]"
+            class="reveal relative flex flex-col rounded-2xl  p-7 sm:p-8 "
             style={`--reveal-delay:${i * 110}ms`}
           >
             <svg class="size-9 text-accent/30" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
@@ -34,9 +34,15 @@ import SectionHeading from "../ui/SectionHeading.astro";
               <div class="font-semibold text-ink">{t.name}</div>
               <div class="text-sm text-ink-600/70">{t.detail}</div>
             </figcaption>
+            <div class="flex justify-end items-end">
+              <svg class="size-9 text-accent/30 rotate-y-180" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M12.5 8C8 9.5 5 13.5 5 18.5V24h8v-8H9.5c0-3 1.5-5 4-6L12.5 8Zm14 0c-4.5 1.5-7.5 5.5-7.5 10.5V24h8v-8h-3.5c0-3 1.5-5 4-6L26.5 8Z" />
+              </svg>
+            </div>
           </figure>
         ))
       }
+
     </div>
   </div>
 </section>

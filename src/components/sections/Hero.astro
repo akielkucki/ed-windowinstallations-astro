@@ -1,121 +1,99 @@
 ---
-import { Icon } from "astro-icon/components";
 import { site } from "../../data/site";
 import Photo from "../ui/Photo.astro";
 import { heroPhotos } from "../../data/images";
 
-const stats = [
-  { value: "15+", label: "Years installing" },
-  { value: "2,400+", label: "Windows fitted" },
-  { value: "5.0", label: "Avg. review" },
+const proof = [
+  { value: "2,400+", label: "Windows expertly fitted" },
+  { value: "100%", label: "Satisfaction guaranteed" },
+  { value: `Est. ${site.established}`, label: "Family-run in San Diego" },
 ];
 ---
 
-<section class="relative overflow-hidden bg-paper mt-32">
-  <!-- atmosphere -->
-  <div class="absolute inset-0 bg-mullion opacity-60"></div>
+<section class="relative overflow-hidden">
+  <!-- Atmosphere: soft glass-blue light -->
   <div
-    class="absolute -top-40 -right-32 size-[36rem] rounded-full blur-3xl opacity-50"
-    style="background: radial-gradient(circle, rgba(143,189,214,0.6), transparent 65%);"
+    class="absolute -top-40 right-[8%] size-[38rem] rounded-full blur-3xl opacity-40"
+    style="background: radial-gradient(circle, rgba(143,189,214,0.65), transparent 65%);"
   ></div>
   <div
-    class="absolute -bottom-48 -left-32 size-[34rem] rounded-full blur-3xl opacity-40"
-    style="background: radial-gradient(circle, rgba(255,94,21,0.18), transparent 65%);"
+    class="absolute -bottom-48 -left-32 size-[30rem] rounded-full blur-3xl opacity-25"
+    style="background: radial-gradient(circle, rgba(255,94,21,0.35), transparent 65%);"
   ></div>
 
-  <div class="container-x relative grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-10 items-center pt-14 pb-20 lg:pt-20 lg:pb-28">
+  <div class="container-x relative grid lg:grid-cols-12 items-center gap-14 lg:gap-10 pt-44 pb-16 lg:pt-52 lg:pb-24">
     <!-- Copy -->
-    <div class="max-w-2xl">
-      <p class="hero-rise eyebrow text-accent-600 flex items-center gap-3" style="--d:0ms">
-        <span class="h-px w-8 bg-accent"></span>
-        San Diego window & door specialists
-      </p>
-
-      <h1 class="hero-rise display-1 mt-6 text-ink" style="--d:90ms">
-        Let the
-        <span class="relative whitespace-nowrap">
-          <span class="text-accent">daylight</span>
-          <svg class="absolute -bottom-2 left-0 w-full" height="14" viewBox="0 0 220 14" fill="none" preserveAspectRatio="none"><path d="M2 9C60 3 160 3 218 8" stroke="#ff5e15" stroke-width="3.5" stroke-linecap="round"/></svg>
-        </span>
-        in.
+    <div class="lg:col-span-6 xl:col-span-6">
+      <h1 class="reveal display-1 text-ink">
+        Windows that let the <em class="text-accent-600">light</em> do the talking.
       </h1>
 
-      <p class="hero-rise lead mt-7 text-ink-600/85" style="--d:170ms">
-        We design, fit, and seal beautiful energy-efficient windows and
-        doors — measured to the millimetre and installed in a single clean
-        visit. Quieter rooms, lower bills, and views worth framing.
+      <p class="reveal lead mt-6 max-w-xl text-ink-600/80" style="--reveal-delay:100ms">
+        Energy-efficient replacement windows and doors — laser-measured,
+        weather-sealed, and installed in one clean visit. Serving greater
+        San Diego since {site.established}.
       </p>
 
-      <div class="hero-rise mt-9 flex flex-wrap items-center gap-4" style="--d:250ms">
+      <div class="reveal mt-9 flex flex-wrap items-center gap-4" style="--reveal-delay:180ms">
         <a href="/#contact" class="btn btn-accent">
           Get a free estimate
           <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
         </a>
-        <a href={site.phoneHref} class="btn btn-outline">
-          <Icon name="red-phone1" class="size-5" /> {site.phone}
-        </a>
+        <a href="/projects" class="btn btn-outline">See our work</a>
       </div>
 
-      <!-- inline trust row -->
-      <div class="hero-rise mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-ink-600/75" style="--d:320ms">
-        <span class="inline-flex items-center gap-2">
-          <svg class="size-4 text-accent" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5 12.6 7l6 .6-4.5 4 1.3 5.9L10 14.6 4.6 17.5 5.9 11.6 1.4 7.6l6-.6L10 1.5Z"/></svg>
-          Licensed & insured · CA #1098432
-        </span>
-        <span class="inline-flex items-center gap-2">
-          <span class="size-2 rounded-full bg-olive"></span>
-          Lifetime workmanship warranty
-        </span>
-      </div>
+      <dl class="reveal mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-7" style="--reveal-delay:260ms">
+        {
+          proof.map((p) => (
+            <div>
+              <dt class="sr-only">{p.label}</dt>
+              <dd class="font-display text-3xl sm:text-4xl text-ink leading-none">{p.value}</dd>
+              <dd class="mt-2 text-sm leading-snug text-ink-600/75">{p.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
 
-    <!-- Abstract glass composition -->
-    <div class="hero-rise relative h-[26rem] sm:h-[32rem] lg:h-[34rem]" style="--d:200ms">
-      <!-- back photo -->
-      <div class="absolute right-0 top-6 w-[58%] h-[78%] rounded-[1.25rem] shadow-[var(--shadow-glass)] overflow-hidden rotate-1">
-        <Photo name={heroPhotos.back} alt="Modern home with new windows" class="w-full h-full object-cover" sizes="(min-width:1024px) 30vw, 50vw" widths={[400, 700, 900]} />
-      </div>
-      <!-- arched accent photo -->
-      <div class="absolute right-[8%] -top-2 w-[26%] h-[40%] rounded-t-full shadow-[var(--shadow-soft)] overflow-hidden ring-1 ring-white/50">
-        <Photo name={heroPhotos.arch} alt="Arched specialty window" class="w-full h-full object-cover" sizes="20vw" widths={[200, 380]} />
-      </div>
-      <!-- front main photo (LCP) -->
-      <div class="absolute left-0 bottom-0 w-[62%] h-[88%] rounded-[1.25rem] shadow-[var(--shadow-glass)] overflow-hidden -rotate-1 ring-1 ring-white/40">
-        <Photo name={heroPhotos.main} alt="Bright interior framed by large windows" class="w-full h-full object-cover" loading="eager" fetchpriority="high" sizes="(min-width:1024px) 35vw, 60vw" widths={[500, 800, 1100]} />
-      </div>
+    <!-- Visual: layered glass panes -->
+    <div class="reveal relative lg:col-span-6" style="--reveal-delay:200ms">
+      <div class="relative h-[24rem] sm:h-[30rem] lg:h-[34rem]">
+        <!-- Arched pane -->
+        <div class="absolute right-0 top-0 h-full w-[62%] overflow-hidden rounded-t-full rounded-b-[1.25rem] shadow-[var(--shadow-glass)] ring-1 ring-white/40">
+          <Photo
+            name={heroPhotos.main}
+            alt="Sunlit living room with newly installed floor-to-ceiling windows"
+            class="h-full w-full object-cover"
+            sizes="(min-width:1024px) 30vw, 60vw"
+            widths={[480, 760, 1080]}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
 
-      <!-- floating stat cards -->
-      <div class="float-card absolute right-2 bottom-10 sm:bottom-14 flex gap-3 rounded-2xl border border-white/60 bg-white/75 backdrop-blur-md px-5 py-4 shadow-[var(--shadow-soft)]">
-        {stats.map((s) => (
-          <div class="text-center px-1.5">
-            <div class="display-3 text-ink leading-none">{s.value}</div>
-            <div class="mt-1 text-[0.68rem] uppercase tracking-[0.12em] text-ink-600/70">{s.label}</div>
+        <!-- Offset rectangular pane -->
+        <div class="absolute bottom-8 left-0 h-[56%] w-[52%] -rotate-1 overflow-hidden rounded-[1.25rem] shadow-[var(--shadow-soft)] ring-1 ring-white/40">
+          <Photo
+            name={heroPhotos.back}
+            alt="Detail of a finished window installation"
+            class="h-full w-full object-cover"
+            sizes="(min-width:1024px) 24vw, 50vw"
+            widths={[400, 640, 900]}
+            loading="eager"
+          />
+        </div>
+
+        <!-- Floating rating card -->
+        <div class="absolute -bottom-4 left-8 sm:left-14 rounded-2xl border border-white/50 bg-white/85 px-5 py-4 shadow-[var(--shadow-glass)] backdrop-blur-md">
+          <div class="flex items-center gap-1 text-accent" aria-hidden="true">
+            {Array.from({ length: 5 }).map(() => (
+              <svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5 12.6 7l6 .7-4.5 4.1 1.2 5.9L10 14.8l-5.3 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+            ))}
           </div>
-        ))}
+          <p class="mt-1.5 text-sm font-semibold text-ink">Rated 5.0 by homeowners</p>
+          <p class="text-xs text-ink-600/70">Lifetime warranty on every install</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
-<style>
-  .hero-rise {
-    opacity: 0;
-    transform: translateY(24px);
-    animation: heroRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: var(--d, 0ms);
-  }
-  .float-card {
-    animation: floatY 6s ease-in-out infinite;
-  }
-  @keyframes heroRise {
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes floatY {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-rise { opacity: 1; transform: none; animation: none; }
-    .float-card { animation: none; }
-  }
-</style>

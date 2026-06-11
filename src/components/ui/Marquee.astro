@@ -1,0 +1,62 @@
+---
+import { cn } from "../../data/utils";
+
+interface MarqueeProps {
+    /**
+     * Optional CSS class name to apply custom styles
+     */
+    className?: string
+    /**
+     * Whether to reverse the animation direction
+     * @default false
+     */
+    reverse?: boolean
+    /**
+     * Whether to pause the animation on hover
+     * @default false
+     */
+    pauseOnHover?: boolean
+    /**
+     * Whether to animate vertically instead of horizontally
+     * @default false
+     */
+    vertical?: boolean
+    /**
+     * Number of times to repeat the content
+     * @default 4
+     */
+    repeat?: number
+}
+
+const {
+    repeat = 4,
+    reverse = false,
+    className,
+    pauseOnHover = false,
+    vertical = false,
+}: MarqueeProps = Astro.props;
+---
+
+<div
+    class={cn(
+        "group flex gap-(--gap) overflow-hidden p-2 [--duration:40s] [--gap:1rem]",
+        {
+            "flex-row": !vertical,
+            "flex-col": vertical,
+        },
+        className,
+    )}
+>
+    {Array.from({ length: repeat }).map(() => (
+        <div
+            class={cn("flex shrink-0 justify-around gap-(--gap)", {
+                "animate-marquee flex-row": !vertical,
+                "animate-marquee-vertical flex-col": vertical,
+                "group-hover:[animation-play-state:paused]": pauseOnHover,
+                "[animation-direction:reverse]": reverse,
+            })}
+        >
+            <slot />
+        </div>
+    ))}
+</div>
